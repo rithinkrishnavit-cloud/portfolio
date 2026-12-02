@@ -32,11 +32,10 @@ body {
   position: relative;
   min-height: 100svh;
   display: grid;
-  grid-template-columns: minmax(0, 640px) minmax(0, 520px);
-  justify-content: center; /* keeps text + photo together in the middle */
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(54vw, 82svh));
   align-items: end;
   column-gap: 0;
-  padding: 0 clamp(24px, 6vw, 96px);
+  padding: 0 clamp(24px, 4vw, 72px);
   overflow: hidden;
   background: var(--bg);
 }
@@ -137,22 +136,22 @@ body {
 
 .hero__role {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #8fa0bf;
 }
 .hero__title {
-  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-size: clamp(2.6rem, 5.8vw, 6.4rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 .hero__tagline {
   margin-top: 1.5rem;
-  max-width: 28ch;
-  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  max-width: 30ch;
+  font-size: clamp(1rem, 1.7vw, 1.4rem);
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1.5;
@@ -160,16 +159,18 @@ body {
   color: #c3cde0;
 }
 .hero__intro {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
+  max-width: 52ch;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
 }
 
 /* ---------- Photo (right side) ---------- */
 .hero__photo {
   position: relative;
   z-index: 1;
-  justify-self: start;
-  margin-left: -48px; /* pulls the photo closer to the text */
-  width: min(560px, 100%);
+  justify-self: end;
+  margin-left: 0;
+  width: 100%;
   line-height: 0;
   /* black photo background blends into the page */
   mix-blend-mode: screen;
