@@ -1,0 +1,243 @@
+:root {
+  --bg: #080c16;
+  --bg-glow: #1a2742;
+  --text: #f1f4fb;
+  --text-dim: #66748f;
+  --line: rgba(255, 255, 255, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    "Inter Tight",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Hero: text left, photo right ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: end;
+  gap: 2rem;
+  padding: 0 clamp(24px, 6vw, 96px);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.hero__text {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  text-align: left;
+  padding: 96px 0;
+}
+
+.hero__title {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: clamp(2.8rem, 6.5vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.hero__plus {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.4em;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.hero__plus:hover,
+.hero__plus:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+.hero__plus:focus-visible {
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+.hero__role {
+  margin-top: 1.25rem;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  font-weight: 500;
+  color: #b9c4da;
+}
+
+.hero__intro {
+  margin-top: 1.5rem;
+  max-width: 48ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+.hero__intro b {
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ---------- Placement (works with the current HTML: role, title, photo, intro) ---------- */
+.hero {
+  grid-template-rows: 1fr auto auto auto 1fr;
+  row-gap: 0;
+}
+.hero__title {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  text-align: left;
+}
+.hero__role {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: start;
+  margin-top: 1.25rem;
+}
+.hero__intro {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: start;
+  margin-top: 1.5rem;
+}
+.hero__photo {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: end;
+}
+
+/* ---------- Photo (right side) ---------- */
+.hero__photo {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  width: min(960px, 100%);
+  line-height: 0;
+  /* black photo background blends into the page */
+  mix-blend-mode: screen;
+  /* fade the bottom and the left edge into the background */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 60%, transparent 100%),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      #000 22%,
+      #000 90%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 60%, transparent 100%),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      #000 22%,
+      #000 90%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+  animation: photo-in 1.2s ease-out both;
+}
+.hero__photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Tablet / phone: stack, text first ---------- */
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 0;
+    align-items: start;
+  }
+  .hero {
+    grid-template-rows: none;
+    padding-top: 64px;
+  }
+  .hero__title,
+  .hero__role,
+  .hero__intro,
+  .hero__photo {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .hero__title {
+    order: 1;
+  }
+  .hero__role {
+    order: 2;
+  }
+  .hero__intro {
+    order: 3;
+    padding-bottom: 24px;
+  }
+  .hero__photo {
+    order: 4;
+    align-self: auto;
+  }
+  .hero__photo {
+    justify-self: center;
+    width: min(460px, 100%);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__plus {
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero__photo {
+    animation: none;
+  }
+}
+
+/* ---------- Temporary ---------- */
+.placeholder {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  color: var(--text-dim);
+}
