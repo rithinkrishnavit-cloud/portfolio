@@ -19,7 +19,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family:
-    "Inter Tight",
+    "Mona Sans",
     system-ui,
     -apple-system,
     "Segoe UI",
@@ -32,9 +32,10 @@ body {
   position: relative;
   min-height: 100svh;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 640px) minmax(0, 520px);
+  justify-content: center; /* keeps text + photo together in the middle */
   align-items: end;
-  gap: 2rem;
+  column-gap: 0;
   padding: 0 clamp(24px, 6vw, 96px);
   overflow: hidden;
   background: var(--bg);
@@ -101,28 +102,32 @@ body {
   color: var(--text);
 }
 
-/* ---------- Placement (works with the current HTML: role, title, photo, intro) ---------- */
+/* ---------- Placement: role, name, tagline, intro (left) | photo (right) ---------- */
 .hero {
-  grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-rows: 1fr auto auto auto auto 1fr;
   row-gap: 0;
-}
-.hero__title {
-  grid-column: 1;
-  grid-row: 2;
-  align-self: end;
-  text-align: left;
 }
 .hero__role {
   grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+}
+.hero__title {
+  grid-column: 1;
   grid-row: 3;
   align-self: start;
-  margin-top: 1.25rem;
+  text-align: left;
+  margin-top: 1rem;
 }
-.hero__intro {
+.hero__tagline {
   grid-column: 1;
   grid-row: 4;
   align-self: start;
-  margin-top: 1.5rem;
+}
+.hero__intro {
+  grid-column: 1;
+  grid-row: 5;
+  align-self: start;
 }
 .hero__photo {
   grid-column: 2;
@@ -130,12 +135,41 @@ body {
   align-self: end;
 }
 
+.hero__role {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8fa0bf;
+}
+.hero__title {
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.hero__tagline {
+  margin-top: 1.5rem;
+  max-width: 28ch;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: #c3cde0;
+}
+.hero__intro {
+  margin-top: 1.25rem;
+}
+
 /* ---------- Photo (right side) ---------- */
 .hero__photo {
   position: relative;
   z-index: 1;
-  justify-self: end;
-  width: min(960px, 100%);
+  justify-self: start;
+  margin-left: -48px; /* pulls the photo closer to the text */
+  width: min(560px, 100%);
   line-height: 0;
   /* black photo background blends into the page */
   mix-blend-mode: screen;
@@ -190,29 +224,34 @@ body {
     grid-template-rows: none;
     padding-top: 64px;
   }
-  .hero__title,
   .hero__role,
+  .hero__title,
+  .hero__tagline,
   .hero__intro,
   .hero__photo {
     grid-column: 1;
     grid-row: auto;
   }
-  .hero__title {
+  .hero__role {
     order: 1;
   }
-  .hero__role {
+  .hero__title {
     order: 2;
   }
-  .hero__intro {
+  .hero__tagline {
     order: 3;
+  }
+  .hero__intro {
+    order: 4;
     padding-bottom: 24px;
   }
   .hero__photo {
-    order: 4;
+    order: 5;
     align-self: auto;
   }
   .hero__photo {
     justify-self: center;
+    margin-left: 0;
     width: min(460px, 100%);
   }
 }
