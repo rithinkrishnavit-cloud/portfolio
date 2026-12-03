@@ -23,3 +23,31 @@ photo.addEventListener("error", () => {
 document.querySelectorAll(".chip img").forEach((img) => {
   img.addEventListener("error", () => img.remove(), { once: true });
 });
+
+
+// ---------- Contact form (opens the visitor's email app) ----------
+const CONTACT_EMAIL = "your-email@example.com"; // TODO: put your real email
+
+const form = document.getElementById("contactForm");
+const statusEl = document.getElementById("formStatus");
+
+if (form) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get("name")).trim();
+    const email = String(data.get("email")).trim();
+    const message = String(data.get("message")).trim();
+
+    const subject = encodeURIComponent(`Portfolio message from ${name}`);
+    const body = encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`);
+
+    statusEl.textContent = "Opening your email app...";
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    form.reset();
+  });
+}
+
+// Footer year
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();

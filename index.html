@@ -302,6 +302,60 @@
     </div>
   </section>
 
+  <section class="contact" id="contact">
+    <h2 class="contact__title reveal">
+      <svg class="contact__arrow" viewBox="0 0 120 80" aria-hidden="true">
+        <path d="M4 40H114M84 10c4 20 14 30 30 30-16 0-26 10-30 30" fill="none" stroke="currentColor" stroke-width="7"
+          stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Contact me</span>
+    </h2>
+
+    <div class="contact__grid">
+      <div class="contact__col reveal">
+        <p class="contact__name">Rithin Krishna V</p>
+        <p class="contact__role">Full Stack Developer</p>
+      </div>
+
+      <div class="contact__col reveal">
+        <h3 class="contact__label">My Contacts</h3>
+        <ul class="contact__list">
+          <li><a href="rithinkrishnav.it@gmail.com">rithinkrishnav.it@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/rithin-krishna-v-302447419/" target="_blank" rel="noopener">LinkedIn
+              <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/rithinkrishnavit-cloud" target="_blank" rel="noopener">GitHub <span
+                aria-hidden="true">↗</span></a></li>
+          <li>Palakkad, Kerala, India</li>
+        </ul>
+      </div>
+
+      <div class="contact__col reveal">
+        <h3 class="contact__label">Send a message</h3>
+        <form class="form" id="contactForm">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="4" required></textarea>
+          </div>
+          <button class="btn" type="submit">Send message →</button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Rithin Krishna V</p>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 
