@@ -1,37 +1,37 @@
-const nodemailer = require("nodemailer");
-
 const express = require("express");
 const cors = require("cors");
+const nodemailer = require("nodemailer");
+
 require("dotenv").config();
 
 // Create Express application
 const app = express();
 
-// Email configuration
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
-
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Gmail configuration
+const transporter = nodemailer.createTransport({
+  host: "smtp.gmail.com",
+  port: 587,
+  secure: false,
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+});
 
 // Test route
 app.get("/", (req, res) => {
   res.send("Portfolio Backend is running!");
 });
 
-// Contact API
-
+// Contact form API
 app.post("/api/contact", async (req, res) => {
   const { name, email, message } = req.body;
 
-  // Check fields
+  // Validate form fields
   if (!name || !email || !message) {
     return res.status(400).json({
       success: false,
@@ -46,13 +46,12 @@ app.post("/api/contact", async (req, res) => {
       to: process.env.EMAIL_USER,
       replyTo: email,
       subject: `Portfolio Message from ${name}`,
-
       text: `
-                Name: ${name}
-                Email: ${email}
+Name: ${name}
+Email: ${email}
 
-                Message:
-                ${message}
+Message:
+${message}
             `,
     });
 
@@ -68,4 +67,11 @@ app.post("/api/contact", async (req, res) => {
       message: "Email could not be sent. Please try again.",
     });
   }
+});
+
+// Start server
+const PORT = 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
