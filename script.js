@@ -28,28 +28,62 @@ document.querySelectorAll(".chip img").forEach((img) => {
   img.addEventListener("error", () => img.remove(), { once: true });
 });
 
-// ---------- Contact form (opens the visitor's email app) ----------
-const CONTACT_EMAIL = "your-email@example.com"; // TODO: put your real email
+
+// ---------- Contact form (Node.js backend) ----------
 
 const form = document.getElementById("contactForm");
 const statusEl = document.getElementById("formStatus");
+const sendBtn = form.querySelector('button[type="submit"]');
 
 if (form) {
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    // Get form data
     const data = new FormData(form);
-    const name = String(data.get("name")).trim();
-    const email = String(data.get("email")).trim();
-    const message = String(data.get("message")).trim();
 
-    const subject = encodeURIComponent(`Portfolio message from ${name}`);
-    const body = encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`);
+    const name = data.get("name").trim();
+    const email = data.get("email").trim();
+    const message = data.get("message").trim();
 
-    statusEl.textContent = "Opening your email app...";
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    form.reset();
+    try {
+      // Send data to Node.js backend
+      statusEl.textContent = "Sending message...";
+      sendBtn.disabled = true;
+
+      const response = await fetch(
+        "http://localhost:5000/api/contact",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message);
+      }
+
+      // Success
+      statusEl.textContent = result.message;
+      form.reset();
+
+    } catch (error) {
+      statusEl.textContent = error.message || "Something went wrong!";
+    } finally {
+      sendBtn.disabled = false;
+    }
   });
 }
+
 
 // Footer year
 const yearEl = document.getElementById("year");
