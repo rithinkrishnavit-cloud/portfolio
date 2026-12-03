@@ -15,15 +15,18 @@ const placeholder =
     <path d="M40 420c0-98 70-160 160-160s160 62 160 160z" fill="url(#g)"/>
   </svg>`);
 
-photo.addEventListener("error", () => {
-  photo.src = placeholder;
-}, { once: true });
+photo.addEventListener(
+  "error",
+  () => {
+    photo.src = placeholder;
+  },
+  { once: true },
+);
 
 // If an icon fails to load, hide it (the name still shows)
 document.querySelectorAll(".chip img").forEach((img) => {
   img.addEventListener("error", () => img.remove(), { once: true });
 });
-
 
 // ---------- Contact form (opens the visitor's email app) ----------
 const CONTACT_EMAIL = "your-email@example.com"; // TODO: put your real email
