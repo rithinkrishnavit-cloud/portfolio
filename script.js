@@ -1,4 +1,24 @@
 // If images/me.png is missing, show a simple placeholder silhouette
+document.documentElement.classList.add("js");
+
+const revealElements = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 },
+  );
+  revealElements.forEach((element) => revealObserver.observe(element));
+} else {
+  revealElements.forEach((element) => element.classList.add("is-visible"));
+}
+
 const photo = document.getElementById("heroPhoto");
 
 const placeholder =
@@ -15,13 +35,15 @@ const placeholder =
     <path d="M40 420c0-98 70-160 160-160s160 62 160 160z" fill="url(#g)"/>
   </svg>`);
 
-photo.addEventListener(
-  "error",
-  () => {
-    photo.src = placeholder;
-  },
-  { once: true },
-);
+if (photo) {
+  photo.addEventListener(
+    "error",
+    () => {
+      photo.src = placeholder;
+    },
+    { once: true },
+  );
+}
 
 // If an icon fails to load, hide it (the name still shows)
 document.querySelectorAll(".chip img").forEach((img) => {
@@ -33,9 +55,9 @@ document.querySelectorAll(".chip img").forEach((img) => {
 
 const form = document.getElementById("contactForm");
 const statusEl = document.getElementById("formStatus");
-const sendBtn = form.querySelector('button[type="submit"]');
 
 if (form) {
+  const sendBtn = form.querySelector('button[type="submit"]');
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
