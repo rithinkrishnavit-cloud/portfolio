@@ -18,3 +18,8 @@ const placeholder =
 photo.addEventListener("error", () => {
   photo.src = placeholder;
 }, { once: true });
+
+// If an icon fails to load, hide it (the name still shows)
+document.querySelectorAll(".chip img").forEach((img) => {
+  img.addEventListener("error", () => img.remove(), { once: true });
+});

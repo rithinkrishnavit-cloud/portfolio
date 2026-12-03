@@ -37,9 +37,214 @@
 
   </header>
 
-  <!-- Next sections (About, Skills, Projects, Contact) come here -->
-  <section id="about" class="placeholder">
-    <p>About section comes next.</p>
+  <!-- About -->
+  <section class="about" id="about">
+    <p class="eyebrow reveal">About Me</p>
+    <h2 class="about__title reveal">A passionate developer with a <span>love for building things.</span></h2>
+
+    <div class="about__grid">
+      <div class="about__text reveal">
+        <p>
+          I have a strong interest in programming and web development, especially building
+          modern and user-friendly web applications. I enjoy turning ideas into functional
+          digital experiences using Python, Django and frontend technologies.
+        </p>
+        <p>
+          I continuously explore new technologies, improve my problem-solving skills and work
+          on practical projects to strengthen my development skills.
+        </p>
+        <p>
+          My goal is to become a skilled Full Stack Developer, contribute to real-world
+          projects and build meaningful digital solutions.
+        </p>
+      </div>
+
+      <dl class="about__facts reveal">
+        <div class="fact">
+          <dt>Education</dt>
+          <dd>
+            <strong>B.Sc. Computer Science</strong>
+            Sadanam Kumaran College<br>
+            University of Calicut
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>Location</dt>
+          <dd><strong>Kerala, India</strong></dd>
+        </div>
+        <div class="fact">
+          <dt>Career Focus</dt>
+          <dd><strong>Full Stack Development</strong></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Next sections (Skills, Projects, Contact) come here -->
+  <section class="stack" id="tech-stack">
+    <p class="eyebrow reveal">Tech Stack</p>
+    <h2 class="about__title reveal">Technologies I <span>work with.</span></h2>
+
+    <div class="stack__rows">
+      <div class="stack__row reveal">
+        <h3 class="stack__label">Backend Development</h3>
+        <ul class="stack__list">
+          <li class="chip"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt=""
+              loading="lazy" width="22" height="22"><span>Python</span></li>
+          <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/django/django-plain.svg"
+              alt="" loading="lazy" width="22" height="22"><span>Django</span></li>
+          <li class="chip"><span class="chip__mono" aria-hidden="true">DRF</span><span>Django REST Framework</span></li>
+          <li class="chip"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt=""
+              loading="lazy" width="22" height="22"><span>Node.js</span></li>
+        </ul>
+      </div>
+
+      <div class="stack__row reveal">
+        <h3 class="stack__label">Frontend Development</h3>
+        <ul class="stack__list">
+          <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg"
+              alt="" loading="lazy" width="22" height="22"><span>HTML5</span></li>
+          <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg"
+              alt="" loading="lazy" width="22" height="22"><span>CSS3</span></li>
+          <li class="chip"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt=""
+              loading="lazy" width="22" height="22"><span>JavaScript</span></li>
+          <li class="chip"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/bootstrap/bootstrap-original.svg" alt=""
+              loading="lazy" width="22" height="22"><span>Bootstrap</span></li>
+        </ul>
+      </div>
+
+      <div class="stack__row reveal">
+        <h3 class="stack__label">Database</h3>
+        <ul class="stack__list">
+          <li class="chip"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt=""
+              loading="lazy" width="22" height="22"><span>PostgreSQL</span></li>
+        </ul>
+      </div>
+
+      <div class="stack__row reveal">
+        <h3 class="stack__label">Development Tools</h3>
+        <ul class="stack__list">
+          <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg"
+              alt="" loading="lazy" width="22" height="22"><span>Git</span></li>
+          <li class="chip"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt=""
+              loading="lazy" width="22" height="22"><span>GitHub</span></li>
+          <li class="chip"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postman/postman-original.svg" alt=""
+              loading="lazy" width="22" height="22"><span>Postman</span></li>
+          <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg"
+              alt="" loading="lazy" width="22" height="22"><span>Figma</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <p class="eyebrow reveal">Projects</p>
+    <h2 class="about__title reveal">Things I have <span>built.</span></h2>
+
+    <div class="projects__list">
+      <article class="project reveal">
+        <div class="project__head">
+          <span class="project__num">01</span>
+          <h3 class="project__title">Fake Job Detector</h3>
+        </div>
+        <div class="project__body">
+          <p class="project__desc">A machine learning-based web application designed to identify potentially fraudulent
+            job postings. It analyzes job information and helps users distinguish between legitimate and suspicious
+            opportunities using machine learning techniques and external job data.</p>
+          <ul class="project__tags">
+            <li>Python</li>
+            <li>Django</li>
+            <li>Machine Learning</li>
+            <li>Adzuna API</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+          <div class="project__links">
+            <a href="#" aria-label="Fake Job Detector on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="#" aria-label="Fake Job Detector live demo">Live Demo <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project__head">
+          <span class="project__num">02</span>
+          <h3 class="project__title">Spice Garden Chatbot</h3>
+        </div>
+        <div class="project__body">
+          <p class="project__desc">An interactive chatbot application developed to provide information and assistance
+            related to spice gardening. It offers users an easy way to explore spice-related information through a
+            conversational interface.</p>
+          <ul class="project__tags">
+            <li>Python</li>
+            <li>Django</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Chatbot Integration</li>
+          </ul>
+          <div class="project__links">
+            <a href="#" aria-label="Spice Garden Chatbot on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="#" aria-label="Spice Garden Chatbot live demo">Live Demo <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project__head">
+          <span class="project__num">03</span>
+          <h3 class="project__title">E-Commerce Website</h3>
+        </div>
+        <div class="project__body">
+          <p class="project__desc">A modern e-commerce web application designed to provide a seamless online shopping
+            experience. It includes product browsing, user authentication, shopping cart management and product
+            availability features.</p>
+          <ul class="project__tags">
+            <li>Python</li>
+            <li>Django</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>PostgreSQL</li>
+          </ul>
+          <div class="project__links">
+            <a href="#" aria-label="E-Commerce Website on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="#" aria-label="E-Commerce Website live demo">Live Demo <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project__head">
+          <span class="project__num">04</span>
+          <h3 class="project__title">Todo App</h3>
+        </div>
+        <div class="project__body">
+          <p class="project__desc">A task management web application that helps users organize their daily activities
+            efficiently. Users can create, view, update and delete tasks through a simple and user-friendly interface.</p>
+          <ul class="project__tags">
+            <li>Python</li>
+            <li>Django</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Bootstrap</li>
+          </ul>
+          <div class="project__links">
+            <a href="#" aria-label="Todo App on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="#" aria-label="Todo App live demo">Live Demo <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <script src="script.js"></script>
