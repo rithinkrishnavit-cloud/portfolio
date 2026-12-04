@@ -1,0 +1,19 @@
+/* ---------- Scrollbar ---------- */
+html {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #56627f #080c16; /* thumb, track */
+}
+::-webkit-scrollbar {
+  width: 10px;
+} /* Chrome, Edge, Safari */
+::-webkit-scrollbar-track {
+  background: #080c16;
+}
+::-webkit-scrollbar-thumb {
+  background: #56627f;
+  border-radius: 999px;
+  border: 2px solid #080c16; /* makes it look thinner */
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8fa0bf;
+}
