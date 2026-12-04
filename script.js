@@ -1,7 +1,7 @@
 "use strict";
 
 // ---------- Config ----------
-const API_URL = "http://localhost:5000/api/contact";
+const API_URL = "https://portfolio-t7b6x.vercel.app/api/contact";
 
 // Enables the CSS that depends on JavaScript being available
 document.documentElement.classList.add("js");
