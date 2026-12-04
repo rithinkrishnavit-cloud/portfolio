@@ -3,11 +3,11 @@
    Scroll back to the top: it glides back to the left.
    Fades out when the footer is on screen so it never covers the contact form. */
 (() => {
-  "use strict";
+  ("use strict");
 
   // ✏️ change these two lines for your file
-  const CV_URL = "cv/Rithin-Krishna-V-CV.pdf";
-  const CV_NAME = "cv/Rithin-krishnaV3.pdf";
+  const CV_URL = "cv/Rithin-krishnaV3.pdf"; // the real file in your folder
+  const CV_NAME = "Rithin-Krishna-V-CV.pdf"; // the name the visitor sees
 
   const GO_RIGHT_AFTER = 60; // px scrolled before the button moves right
   const GO_LEFT_BEFORE = 20; // px: moves back left when closer to top than this
