@@ -7,7 +7,7 @@
 
   // ✏️ change these two lines for your file
   const CV_URL = "cv/Rithin-Krishna-V-CV.pdf";
-  const CV_NAME = "Rithin-Krishna-V-CV.pdf";
+  const CV_NAME = "cv/Rithin-krishnaV3.pdf";
 
   const GO_RIGHT_AFTER = 60; // px scrolled before the button moves right
   const GO_LEFT_BEFORE = 20; // px: moves back left when closer to top than this
