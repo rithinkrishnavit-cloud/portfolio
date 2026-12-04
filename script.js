@@ -1,7 +1,14 @@
-// If images/me.png is missing, show a simple placeholder silhouette
+"use strict";
+
+// ---------- Config ----------
+const API_URL = "http://localhost:5000/api/contact";
+
+// Enables the CSS that depends on JavaScript being available
 document.documentElement.classList.add("js");
 
+// ---------- Scroll reveal ----------
 const revealElements = document.querySelectorAll(".reveal");
+
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
@@ -19,6 +26,8 @@ if ("IntersectionObserver" in window) {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 }
 
+// ---------- Hero photo fallback ----------
+// If images/me.png is missing, show a simple placeholder silhouette
 const photo = document.getElementById("heroPhoto");
 
 const placeholder =
@@ -45,68 +54,70 @@ if (photo) {
   );
 }
 
-// If an icon fails to load, hide it (the name still shows)
+// ---------- Tech stack icons ----------
+// If an icon fails to load, remove it (the name still shows)
 document.querySelectorAll(".chip img").forEach((img) => {
   img.addEventListener("error", () => img.remove(), { once: true });
 });
 
-
 // ---------- Contact form (Node.js backend) ----------
-
 const form = document.getElementById("contactForm");
 const statusEl = document.getElementById("formStatus");
 
+function setStatus(text) {
+  if (statusEl) statusEl.textContent = text;
+}
+
 if (form) {
   const sendBtn = form.querySelector('button[type="submit"]');
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
 
-    // Get form data
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
     const data = new FormData(form);
+    const payload = {
+      name: String(data.get("name") ?? "").trim(),
+      email: String(data.get("email") ?? "").trim(),
+      message: String(data.get("message") ?? "").trim(),
+    };
 
-    const name = data.get("name").trim();
-    const email = data.get("email").trim();
-    const message = data.get("message").trim();
+    if (!payload.name || !payload.email || !payload.message) {
+      setStatus("Please fill all fields");
+      return;
+    }
+
+    setStatus("Sending message...");
+    if (sendBtn) sendBtn.disabled = true;
 
     try {
-      // Send data to Node.js backend
-      statusEl.textContent = "Sending message...";
-      sendBtn.disabled = true;
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-      const response = await fetch(
-        "http://localhost:5000/api/contact",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            name,
-            email,
-            message
-          })
-        }
-      );
-
-      const result = await response.json();
+      // The server always replies with JSON, but guard against anything else
+      const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        throw new Error(result.message);
+        throw new Error(result.message || "Something went wrong!");
       }
 
-      // Success
-      statusEl.textContent = result.message;
+      setStatus(result.message || "Message sent successfully!");
       form.reset();
-
     } catch (error) {
-      statusEl.textContent = error.message || "Something went wrong!";
+      const serverUnreachable = error instanceof TypeError;
+      setStatus(
+        serverUnreachable
+          ? "Could not reach the server. Please try again later."
+          : error.message || "Something went wrong!",
+      );
     } finally {
-      sendBtn.disabled = false;
+      if (sendBtn) sendBtn.disabled = false;
     }
   });
 }
 
-
-// Footer year
+// ---------- Footer year ----------
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
